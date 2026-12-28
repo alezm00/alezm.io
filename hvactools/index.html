@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HVAC Tools">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>HVAC Tools</title>
+</head>
+<body>
+<header class="top"><h1>HVAC Tools</h1></header>
+<main>
+
+<div id="installBox" class="install">Installa l'app sul telefono o sul PC per usarla anche senza connessione.<br><button type="button" onclick="installApp()">Installa app</button></div>
+<div id="iosHint" class="install" style="border-color:#1e4a73;background:#1b2733;color:#90caf9">Su iPhone/iPad: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.</div>
+<div class="search"><input id="q" type="search" placeholder="Cerca un calcolo… (es. vaso, SH, portata)" autocomplete="off"></div>
+<div id="found" class="found"></div>
+<div class="tiles" id="tiles"><a class="tile" href="caldaie.html"><div class="ic">🔥</div><h3>Caldaie e gas</h3><p>Portata gas, combustione, tenuta, consumi</p></a><a class="tile" href="idraulica.html"><div class="ic">💧</div><h3>Idraulica</h3><p>Potenza/ΔT, sanitario, vaso, durezza</p></a><a class="tile" href="condizionatori.html"><div class="ic">❄️</div><h3>Condizionatori</h3><p>SH/SC, P-T, carica, F-gas, carico</p></a><a class="tile" href="conversioni.html"><div class="ic">🔁</div><h3>Conversioni</h3><p>kW, BTU, bar, °C, portate…</p></a></div>
+<div class="tiles" style="margin-top:12px"><a class="tile" href="../lavoro/Ricerca_targhe.html"><div class="ic">🏷️</div><h3>Ricerca targhe UCIT</h3><p>Link al portale dalla targa impianto (anche da foto) e codici FD Bosch</p></a></div>
+<p class="disc">I risultati sono stime di supporto al lavoro. Controlla sempre norme, libretti e dati di targa del costruttore prima di decidere.</p>
+<footer>HVAC Tools · valori indicativi, verifica sempre con norme e dati di targa</footer>
+</main>
+<script src="assets/js/common.js"></script><script src="assets/js/home.js"></script>
+</body>
+</html>
