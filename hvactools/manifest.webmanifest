@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "HVAC Tools",
+  "short_name": "HVAC Tools",
+  "description": "Calcoli e conversioni per tecnici caldaie, idraulica e condizionatori: portata gas, combustione, vaso di espansione, surriscaldamento, F-gas e altro.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Portata gas", "url": "caldaie.html#portata" },
+    { "name": "Combustione", "url": "caldaie.html#combustione" },
+    { "name": "Surriscaldamento / SC", "url": "condizionatori.html#shsc" },
+    { "name": "Conversioni", "url": "conversioni.html" }
+  ]
+}

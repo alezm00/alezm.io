@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HVAC Tools">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>Idraulica · HVAC Tools</title>
+</head>
+<body>
+<header class="top"><a class="back" href="index.html" aria-label="Home">‹</a><h1>Idraulica e acqua</h1></header>
+<main>
+<nav class="toc"><a href="#potenza">Potenza/ΔT</a><a href="#sanitario">Sanitario</a><a href="#vaso">Vaso</a><a href="#velocita">Velocità</a><a href="#durezza">Durezza</a><a href="#addolcitore">Addolcitore</a></nav>
+<section class="card" id="potenza">
+<h2>Potenza ↔ portata ↔ ΔT (circuito acqua)</h2><p class="d">Lascia vuoto il valore che vuoi calcolare e compila gli altri due. P = portata × ΔT × 1,163 / 1000.</p>
+<form><div class="grid"><label>Potenza<span class="in"><input id="p_kw" inputmode="decimal" autocomplete="off" placeholder=""><em>kW</em></span></label><label>Salto termico ΔT<span class="in"><input id="p_dt" inputmode="decimal" autocomplete="off" placeholder=""><em>K</em></span></label><label>Portata<span class="in"><input id="p_q" inputmode="decimal" autocomplete="off" placeholder=""></span></label><label>Unità portata<select id="p_qu" data-persist><option value="lh">l/h</option><option value="lmin">l/min</option><option value="m3h">m³/h</option></select></label></div>
+<div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
+<div class="out"></div><p class="note">Valido per acqua pura (c = 1,163 Wh/kg·K). Con glicole la resa termica è inferiore (circa −5÷−15 % a seconda della percentuale).</p>
+</section>
+<section class="card" id="sanitario">
+<h2>Acqua calda sanitaria</h2><p class="d">Potenza necessaria per scaldare l'acqua (kW = l/min × ΔT × 0,0698). Compila la portata oppure la potenza.</p>
+<form><div class="grid"><label>Temperatura ingresso<span class="in"><input id="s_tin" inputmode="decimal" autocomplete="off" placeholder="15" data-persist><em>°C</em></span></label><label>Temperatura erogata<span class="in"><input id="s_tout" inputmode="decimal" autocomplete="off" placeholder="40" data-persist><em>°C</em></span></label><label>Portata sanitario<span class="in"><input id="s_lmin" inputmode="decimal" autocomplete="off" placeholder=""><em>l/min</em></span></label><label>oppure Potenza<span class="in"><input id="s_kw" inputmode="decimal" autocomplete="off" placeholder=""><em>kW</em></span></label></div>
+<div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
+<div class="out"></div><p class="note">Esempio: una caldaia da 24 kW con ΔT 25 K eroga circa 13,8 l/min.</p>
+</section>
+<section class="card" id="vaso">
+<h2>Vaso di espansione</h2><p class="d">Dimensionamento con la dilatazione dell'acqua tra temperatura minima e massima.</p>
+<form><div class="grid"><label>Contenuto d'acqua impianto<span class="in"><input id="v_vimp" inputmode="decimal" autocomplete="off" placeholder=""><em>l</em></span></label><label>Temperatura massima<span class="in"><input id="v_tmax" inputmode="decimal" autocomplete="off" placeholder="80" data-persist><em>°C</em></span></label><label>Temperatura minima<span class="in"><input id="v_tmin" inputmode="decimal" autocomplete="off" placeholder="10" data-persist><em>°C</em></span></label><label>Altezza impianto (vaso–punto più alto)<span class="in"><input id="v_h" inputmode="decimal" autocomplete="off" placeholder=""><em>m</em></span></label><label>Precarica vaso (opzionale)<span class="in"><input id="v_pr" inputmode="decimal" autocomplete="off" placeholder=""><em>bar</em></span></label><label>Taratura valvola di sicurezza<span class="in"><input id="v_tar" inputmode="decimal" autocomplete="off" placeholder="3" data-persist><em>bar</em></span></label><label class="full">Pressione finale max (opzionale)<span class="in"><input id="v_pf" inputmode="decimal" autocomplete="off" placeholder=""><em>bar</em></span></label></div>
+<div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
+<div class="out"></div><p class="note">Se non inserita, precarica = altezza/10 + 0,3 bar (min 1 bar) e pressione finale = 0,9 × taratura valvola. Pressioni relative (manometro). Con acqua e glicole aumenta il volume utile: aggiungi un margine.</p>
+</section>
+<section class="card" id="velocita">
+<h2>Velocità dell'acqua nelle tubazioni</h2><p class="d">Controlla rumorosità e perdite di carico. Per riscaldamento si tengono in genere 0,3÷1 m/s.</p>
+<form><div class="grid"><label>Portata<span class="in"><input id="w_q" inputmode="decimal" autocomplete="off" placeholder=""></span></label><label>Unità portata<select id="w_qu" data-persist><option value="lh">l/h</option><option value="lmin">l/min</option><option value="m3h">m³/h</option></select></label><label>Diametro interno tubo<span class="in"><input id="w_d" inputmode="decimal" autocomplete="off" placeholder=""><em>mm</em></span></label><label>Velocità target (per il diametro minimo)<span class="in"><input id="w_v" inputmode="decimal" autocomplete="off" placeholder="0,8" data-persist><em>m/s</em></span></label></div>
+<div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
+<div class="out"></div><p class="note">Diametri interni indicativi: rame 18×1 → 16 mm · 22×1 → 20 mm · multistrato 16×2 → 12 mm · 20×2 → 16 mm · 26×3 → 20 mm · acciaio 1/2″ → 16 mm · 3/4″ → 21,7 mm · 1″ → 27,2 mm.</p>
+</section>
+<section class="card" id="durezza">
+<h2>Durezza dell'acqua</h2><p class="d">Conversione tra le unità di durezza e classificazione.</p>
+<form><div class="grid"><label>Valore<span class="in"><input id="h_val" inputmode="decimal" autocomplete="off" placeholder=""></span></label><label>Unità<select id="h_u" data-persist><option value="f">°f (gradi francesi)</option><option value="d">°dH (gradi tedeschi)</option><option value="e">°e (gradi inglesi)</option><option value="ppm">ppm CaCO₃ = mg/l</option></select></label></div>
+<div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
+<div class="out"></div><p class="note">Per acque di riempimento degli impianti termici fai riferimento alla UNI 8065 e al libretto del generatore.</p>
+</section>
+<section class="card" id="addolcitore">
+<h2>Addolcitore: autonomia tra le rigenerazioni</h2><p class="d">Quanti giorni di acqua tratta una carica di resina.</p>
+<form><div class="grid"><label>Volume resina<span class="in"><input id="a_res" inputmode="decimal" autocomplete="off" placeholder=""><em>l</em></span></label><label>Capacità di scambio resina<span class="in"><input id="a_cap" inputmode="decimal" autocomplete="off" placeholder="5" data-persist><em>°f·m³/l</em></span></label><label>Durezza acqua in ingresso<span class="in"><input id="a_hin" inputmode="decimal" autocomplete="off" placeholder=""><em>°f</em></span></label><label>Durezza desiderata in uscita<span class="in"><input id="a_hout" inputmode="decimal" autocomplete="off" placeholder="15" data-persist><em>°f</em></span></label><label>Consumo giornaliero<span class="in"><input id="a_day" inputmode="decimal" autocomplete="off" placeholder="0,5" data-persist><em>m³/giorno</em></span></label></div>
+<div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
+<div class="out"></div><p class="note">La capacità di scambio dipende dal tipo di resina e dal sale usato: prendi il dato dal manuale dell'addolcitore.</p>
+</section>
+
+<footer>HVAC Tools · valori indicativi, verifica sempre con norme e dati di targa</footer>
+</main>
+<script src="assets/js/common.js"></script><script src="assets/js/idraulica.js"></script>
+</body>
+</html>
