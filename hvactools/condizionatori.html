@@ -20,47 +20,47 @@
 <header class="top"><a class="back" href="index.html" aria-label="Home">‹</a><h1>Condizionatori e pompe di calore</h1></header>
 <main>
 <nav class="toc"><a href="#shsc">SH / SC</a><a href="#pt">P-T</a><a href="#carica">Carica</a><a href="#fgas">F-gas</a><a href="#carico">Carico</a><a href="#aria">Aria</a><a href="#elettrico">Elettrico</a><a href="#cop">COP</a></nav>
-<section class="card" id="shsc">
+<div class="cards"><section class="card" id="shsc">
 <h2>Surriscaldamento e sottoraffreddamento</h2><p class="d">Dalle pressioni dei manometri e dalle temperature misurate sulle tubazioni.</p>
-<form><div class="grid"><label class="full">Refrigerante<select id="r1" data-persist></select></label><label class="full">Unità manometri<select id="r1u" data-persist><option value="barg">bar relativi</option><option value="psig">psi relativi</option><option value="bara">bar assoluti</option></select></label><label>Pressione bassa (aspirazione)<span class="in"><input id="r_pb" inputmode="decimal" autocomplete="off" placeholder=""></span></label><label>T tubo aspirazione<span class="in"><input id="r_ta" inputmode="decimal" autocomplete="off" placeholder=""><em>°C</em></span></label><label>Pressione alta (liquido)<span class="in"><input id="r_pa" inputmode="decimal" autocomplete="off" placeholder=""></span></label><label>T tubo liquido<span class="in"><input id="r_tl" inputmode="decimal" autocomplete="off" placeholder=""><em>°C</em></span></label></div>
+<form><div class="grid"><label>Refrigerante<select id="r1" data-persist></select></label><label>Unità manometri<select id="r1u" data-persist><option value="barg">bar relativi</option><option value="psig">psi relativi</option><option value="bara">bar assoluti</option></select></label><label>Pressione bassa (aspirazione)<span class="in"><input id="r_pb" inputmode="decimal" autocomplete="off" placeholder=""></span></label><label>T tubo aspirazione<span class="in"><input id="r_ta" inputmode="decimal" autocomplete="off" placeholder=""><em>°C</em></span></label><label>Pressione alta (liquido)<span class="in"><input id="r_pa" inputmode="decimal" autocomplete="off" placeholder=""></span></label><label>T tubo liquido<span class="in"><input id="r_tl" inputmode="decimal" autocomplete="off" placeholder=""><em>°C</em></span></label></div>
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
-<div class="out"></div><p class="note">SH = T tubo aspirazione − T saturazione (vapore) alla pressione bassa. SC = T saturazione (liquido) alla pressione alta − T tubo liquido. Per i miscugli con glide (R407C, R404A, R410A) si usano punto di rugiada per SH e di bolla per SC. Valori tipici: SH 5÷8 K, SC 4÷8 K, ma segui sempre i dati del costruttore.</p>
+<div class="out"></div><details class="note"><summary>Formule e note</summary>SH = T tubo aspirazione − T saturazione (vapore) alla pressione bassa. SC = T saturazione (liquido) alla pressione alta − T tubo liquido. Per i miscugli con glide (R407C, R404A, R410A) si usano punto di rugiada per SH e di bolla per SC. Valori tipici: SH 5÷8 K, SC 4÷8 K, ma segui sempre i dati del costruttore.</details>
 </section>
 <section class="card" id="pt">
 <h2>Pressione ↔ temperatura di saturazione</h2><p class="d">Tabella P-T del refrigerante. Compila la pressione OPPURE la temperatura.</p>
-<form><div class="grid"><label class="full">Refrigerante<select id="r2" data-persist></select></label><label class="full">Unità pressione<select id="r2u" data-persist><option value="barg">bar relativi</option><option value="psig">psi relativi</option><option value="bara">bar assoluti</option></select></label><label>Pressione<span class="in"><input id="pt_p" inputmode="decimal" autocomplete="off" placeholder=""></span></label><label>Temperatura<span class="in"><input id="pt_t" inputmode="decimal" autocomplete="off" placeholder=""><em>°C</em></span></label></div>
+<form><div class="grid"><label>Refrigerante<select id="r2" data-persist></select></label><label>Unità pressione<select id="r2u" data-persist><option value="barg">bar relativi</option><option value="psig">psi relativi</option><option value="bara">bar assoluti</option></select></label><label>Pressione<span class="in"><input id="pt_p" inputmode="decimal" autocomplete="off" placeholder=""></span></label><label>Temperatura<span class="in"><input id="pt_t" inputmode="decimal" autocomplete="off" placeholder=""><em>°C</em></span></label></div>
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
-<div class="out"></div><p class="note">Dati calcolati con CoolProp (non da tabelle commerciali): le differenze sono trascurabili per l'uso in campo.</p>
+<div class="out"></div><details class="note"><summary>Formule e note</summary>Dati calcolati con CoolProp (non da tabelle commerciali): le differenze sono trascurabili per l'uso in campo.</details>
 </section>
 <section class="card" id="carica">
 <h2>Carica aggiuntiva di refrigerante</h2><p class="d">Per linee più lunghe di quella precaricata dal costruttore.</p>
 <form><div class="grid"><label>Lunghezza reale linea<span class="in"><input id="ca_l" inputmode="decimal" autocomplete="off" placeholder=""><em>m</em></span></label><label>Lunghezza precaricata<span class="in"><input id="ca_pre" inputmode="decimal" autocomplete="off" placeholder="5" data-persist><em>m</em></span></label><label>Carica aggiuntiva<span class="in"><input id="ca_g" inputmode="decimal" autocomplete="off" placeholder="20" data-persist><em>g/m</em></span></label><label>Carica base unità (opz.)<span class="in"><input id="ca_u" inputmode="decimal" autocomplete="off" placeholder=""><em>g</em></span></label></div>
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
-<div class="out"></div><p class="note">Il valore g/m è riportato sul manuale (indicativamente 12÷20 g/m per R32/R410A su split piccoli, ma dipende dal diametro della linea del liquido).</p>
+<div class="out"></div><details class="note"><summary>Formule e note</summary>Il valore g/m è riportato sul manuale (indicativamente 12÷20 g/m per R32/R410A su split piccoli, ma dipende dal diametro della linea del liquido).</details>
 </section>
 <section class="card" id="fgas">
 <h2>F-gas: CO₂ equivalente</h2><p class="d">Per capire la frequenza dei controlli delle perdite.</p>
-<form><div class="grid"><label class="full">Refrigerante<select id="fg_r" data-persist></select></label><label>Carica di refrigerante<span class="in"><input id="fg_kg" inputmode="decimal" autocomplete="off" placeholder=""><em>kg</em></span></label><label>GWP (modificabile)<span class="in"><input id="fg_gwp" inputmode="decimal" autocomplete="off" placeholder=""></span></label></div>
+<form><div class="grid"><label>Refrigerante<select id="fg_r" data-persist></select></label><label>Carica di refrigerante<span class="in"><input id="fg_kg" inputmode="decimal" autocomplete="off" placeholder=""><em>kg</em></span></label><label>GWP (modificabile)<span class="in"><input id="fg_gwp" inputmode="decimal" autocomplete="off" placeholder=""></span></label></div>
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
-<div class="out"></div><p class="note">GWP in base ai valori del Reg. UE 2024/573 (IPCC AR6), controlla il regolamento vigente. Intervalli indicativi: ≥ 5 t CO₂eq ogni 12 mesi (10 t se apparecchio ermeticamente sigillato), ≥ 50 t ogni 6 mesi, ≥ 500 t ogni 3 mesi; con impianto di rilevazione fughe gli intervalli raddoppiano.</p>
+<div class="out"></div><details class="note"><summary>Formule e note</summary>GWP in base ai valori del Reg. UE 2024/573 (IPCC AR6), controlla il regolamento vigente. Intervalli indicativi: ≥ 5 t CO₂eq ogni 12 mesi (10 t se apparecchio ermeticamente sigillato), ≥ 50 t ogni 6 mesi, ≥ 500 t ogni 3 mesi; con impianto di rilevazione fughe gli intervalli raddoppiano.</details>
 </section>
 <section class="card" id="carico">
 <h2>Stima del carico frigorifero</h2><p class="d">Valutazione di massima per scegliere la taglia del climatizzatore.</p>
 <form><div class="grid"><label>Superficie<span class="in"><input id="cl_a" inputmode="decimal" autocomplete="off" placeholder=""><em>m²</em></span></label><label>Altezza<span class="in"><input id="cl_h" inputmode="decimal" autocomplete="off" placeholder="2,7" data-persist><em>m</em></span></label><label class="full">Isolamento / posizione<select id="cl_c" data-persist><option value="35">Ben isolato (35 W/m³)</option><option value="40">Normale (40 W/m³)</option><option value="50">Poco isolato o ultimo piano (50 W/m³)</option></select></label><label class="full">Esposizione prevalente<select id="cl_e" data-persist><option value="0">Nord / est / interno</option><option value="0.1">Sud / ovest (+10 %)</option><option value="0.2">Grandi vetrate al sole (+20 %)</option></select></label><label>Persone<span class="in"><input id="cl_p" inputmode="decimal" autocomplete="off" placeholder="2" data-persist></span></label><label>Apparecchi (PC, TV, cucina…)<span class="in"><input id="cl_ap" inputmode="decimal" autocomplete="off" placeholder="0"><em>W</em></span></label></div>
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
-<div class="out"></div><p class="note">Stima solo indicativa: non sostituisce un calcolo del carico termico (es. EN 12831, UNI/TS 11300). 120 W per ogni persona oltre le prime due.</p>
+<div class="out"></div><details class="note"><summary>Formule e note</summary>Stima solo indicativa: non sostituisce un calcolo del carico termico (es. EN 12831, UNI/TS 11300). 120 W per ogni persona oltre le prime due.</details>
 </section>
 <section class="card" id="aria">
 <h2>Potenza ↔ portata d'aria ↔ ΔT</h2><p class="d">Lascia vuoto il valore da calcolare (P = 0,335 × portata × ΔT).</p>
 <form><div class="grid"><label>Potenza sensibile<span class="in"><input id="ar_kw" inputmode="decimal" autocomplete="off" placeholder=""><em>kW</em></span></label><label>Portata d'aria<span class="in"><input id="ar_q" inputmode="decimal" autocomplete="off" placeholder=""><em>m³/h</em></span></label><label class="full">ΔT aria (ingresso−uscita)<span class="in"><input id="ar_dt" inputmode="decimal" autocomplete="off" placeholder=""><em>K</em></span></label></div>
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
-<div class="out"></div><p class="note">Per un fan coil/split in raffrescamento il ΔT dell'aria tra ripresa e mandata è tipicamente 8÷12 K.</p>
+<div class="out"></div><details class="note"><summary>Formule e note</summary>Per un fan coil/split in raffrescamento il ΔT dell'aria tra ripresa e mandata è tipicamente 8÷12 K.</details>
 </section>
 <section class="card" id="elettrico">
 <h2>Potenza elettrica ↔ corrente</h2><p class="d">Per dimensionare linee e protezioni (verifica sempre sui dati di targa).</p>
 <form><div class="grid"><label class="full">Alimentazione<select id="e_sys" data-persist><option value="1">Monofase 230 V</option><option value="3">Trifase 400 V</option></select></label><label>Potenza assorbita<span class="in"><input id="e_kw" inputmode="decimal" autocomplete="off" placeholder=""><em>kW</em></span></label><label>Corrente<span class="in"><input id="e_a" inputmode="decimal" autocomplete="off" placeholder=""><em>A</em></span></label><label>cos φ<span class="in"><input id="e_cos" inputmode="decimal" autocomplete="off" placeholder="0,9" data-persist></span></label></div>
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
-<div class="out"></div><p class="note">Monofase: I = P / (V · cosφ). Trifase: I = P / (√3 · V · cosφ).</p>
+<div class="out"></div><details class="note"><summary>Formule e note</summary>Monofase: I = P / (V · cosφ). Trifase: I = P / (√3 · V · cosφ).</details>
 </section>
 <section class="card" id="cop">
 <h2>COP / EER e costo di esercizio</h2><p class="d">Rendimento istantaneo della pompa di calore o del condizionatore.</p>
@@ -68,7 +68,7 @@
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
 <div class="out"></div>
 </section>
-
+</div>
 <footer>HVAC Tools · valori indicativi, verifica sempre con norme e dati di targa</footer>
 </main>
 <script src="assets/js/common.js"></script><script src="assets/js/refrigerants.js"></script><script src="assets/js/condizionatori.js"></script>
