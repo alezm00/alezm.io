@@ -20,11 +20,11 @@
 <header class="top"><a class="back" href="index.html" aria-label="Home">‹</a><h1>Caldaie e gas</h1></header>
 <main>
 <nav class="toc"><a href="#portata">Portata gas</a><a href="#consumo">Consumo</a><a href="#tenuta">Tenuta</a><a href="#combustione">Combustione</a></nav>
-<section class="card" id="portata">
+<div class="cards"><section class="card" id="portata">
 <h2>Portata gas da contatore</h2><p class="d">Leggi il contatore all'inizio e alla fine di un intervallo con la caldaia al massimo (altri apparecchi spenti).</p>
 <form><div class="grid"><label class="full">Combustibile<select id="g_fuel" data-persist><option value="metano">Metano</option><option value="gpl">GPL (propano)</option><option value="custom">Altro / personalizzato</option></select></label><label>Potere calorifico inferiore (PCI)<span class="in"><input id="g_pci" inputmode="decimal" autocomplete="off" placeholder="9,59" data-persist><em>kWh/Sm³</em></span></label><label>Correzione in Sm³<select id="g_corr" data-persist><option value="no">No (contatore compensato)</option><option value="si">Sì (pressione e temperatura)</option></select></label><label>Lettura iniziale<span class="in"><input id="g_v1" inputmode="decimal" autocomplete="off" placeholder=""><em>m³</em></span></label><label>Lettura finale<span class="in"><input id="g_v2" inputmode="decimal" autocomplete="off" placeholder=""><em>m³</em></span></label><label>Durata<span class="in"><input id="g_min" inputmode="decimal" autocomplete="off" placeholder=""><em>min</em></span></label><label>Durata<span class="in"><input id="g_sec" inputmode="decimal" autocomplete="off" placeholder=""><em>sec</em></span></label><label>Pressione gas a valle contatore<span class="in"><input id="g_p" inputmode="decimal" autocomplete="off" placeholder="20" data-persist><em>mbar</em></span></label><label>Temperatura gas<span class="in"><input id="g_t" inputmode="decimal" autocomplete="off" placeholder="15" data-persist><em>°C</em></span></label><label class="full">Potenza nominale (opzionale)<span class="in"><input id="g_pn" inputmode="decimal" autocomplete="off" placeholder=""><em>kW</em></span></label></div>
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
-<div class="out"></div><p class="note">Se il contatore ha 1 giro o poche cifre decimali, usa un intervallo lungo (≥ 2-3 min) per ridurre l'errore di lettura. Correzione: Sm³ = m³ × (Patm+Pgas)/1013,25 × 288,15/(273,15+T). Il PCI cambia col fornitore: controlla la bolletta.</p>
+<div class="out"></div><details class="note"><summary>Formule e note</summary>Se il contatore ha 1 giro o poche cifre decimali, usa un intervallo lungo (≥ 2-3 min) per ridurre l'errore di lettura. Correzione: Sm³ = m³ × (Patm+Pgas)/1013,25 × 288,15/(273,15+T). Il PCI cambia col fornitore: controlla la bolletta.</details>
 </section>
 <section class="card" id="consumo">
 <h2>Consumo e costo</h2><p class="d">Da volume consumato (o da potenza e ore di funzionamento) a energia e spesa.</p>
@@ -36,15 +36,15 @@
 <h2>Prova di tenuta impianto gas</h2><p class="d">Confronta la pressione di prova a inizio e fine intervallo.</p>
 <form><div class="grid"><label>Pressione iniziale<span class="in"><input id="t_p1" inputmode="decimal" autocomplete="off" placeholder=""><em>mbar</em></span></label><label>Pressione finale<span class="in"><input id="t_p2" inputmode="decimal" autocomplete="off" placeholder=""><em>mbar</em></span></label><label>Durata prova<span class="in"><input id="t_min" inputmode="decimal" autocomplete="off" placeholder="15" data-persist><em>min</em></span></label><label>Caduta ammessa<span class="in"><input id="t_tol" inputmode="decimal" autocomplete="off" placeholder="0" data-persist><em>mbar</em></span></label></div>
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
-<div class="out"></div><p class="note">Esito indicativo: la procedura, i tempi e i limiti dipendono dalla norma applicabile (es. UNI 7129 / UNI 11137) e dall'impianto. Segui sempre la norma.</p>
+<div class="out"></div><details class="note"><summary>Formule e note</summary>Esito indicativo: la procedura, i tempi e i limiti dipendono dalla norma applicabile (es. UNI 7129 / UNI 11137) e dall'impianto. Segui sempre la norma.</details>
 </section>
 <section class="card" id="combustione">
 <h2>Analisi di combustione</h2><p class="d">Inserisci i valori dell'analizzatore. Per caldaie a condensazione la formula di Siegert non è valida: usa il rendimento fornito dall'analizzatore.</p>
 <form><div class="grid"><label class="full">Combustibile<select id="k_fuel" data-persist><option value="metano">Metano</option><option value="gpl">GPL</option><option value="gasolio">Gasolio</option></select></label><label>Temperatura fumi<span class="in"><input id="k_tf" inputmode="decimal" autocomplete="off" placeholder=""><em>°C</em></span></label><label>Temperatura aria comburente<span class="in"><input id="k_ta" inputmode="decimal" autocomplete="off" placeholder=""><em>°C</em></span></label><label>O₂ nei fumi<span class="in"><input id="k_o2" inputmode="decimal" autocomplete="off" placeholder=""><em>%</em></span></label><label>oppure CO₂ nei fumi<span class="in"><input id="k_co2" inputmode="decimal" autocomplete="off" placeholder=""><em>%</em></span></label><label class="full">CO (non diluito)<span class="in"><input id="k_co" inputmode="decimal" autocomplete="off" placeholder=""><em>ppm</em></span></label></div>
 <div class="actions"><button type="reset" class="sec">Azzera</button></div></form>
-<div class="out"></div><p class="note">Coefficienti Siegert (A2, B): metano 0,66/0,009 · GPL 0,63/0,008 · gasolio 0,68/0,007. Soglie indicative: CO corretto ≤ 1000 ppm, CO/CO₂ ≤ 0,002 (verifica la norma e il libretto).</p>
+<div class="out"></div><details class="note"><summary>Formule e note</summary>Coefficienti Siegert (A2, B): metano 0,66/0,009 · GPL 0,63/0,008 · gasolio 0,68/0,007. Soglie indicative: CO corretto ≤ 1000 ppm, CO/CO₂ ≤ 0,002 (verifica la norma e il libretto).</details>
 </section>
-
+</div>
 <footer>HVAC Tools · valori indicativi, verifica sempre con norme e dati di targa</footer>
 </main>
 <script src="assets/js/common.js"></script><script src="assets/js/caldaie.js"></script>

@@ -1,6 +1,6 @@
 /* Service worker: l'app funziona offline dopo la prima visita.
    Incrementa VERSION quando cambi i file per forzare l'aggiornamento della cache. */
-const VERSION = 'hvactools-v1';
+const VERSION = 'hvactools-v3';
 const FILES = [
   './', 'index.html', 'caldaie.html', 'idraulica.html', 'condizionatori.html', 'conversioni.html',
   'manifest.webmanifest',
